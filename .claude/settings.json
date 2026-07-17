@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:nairobischool.ac.ke)",
+      "Bash(curl -sL \"https://nairobischool.ac.ke/\" -A \"Mozilla/5.0\" --max-time 60 -o \"C:/PROGRA~1/KMSpico/temp/claude/c--Best-Brain-School/0e4ca59d-28aa-4ef7-9431-b01d21ad1c1e/scratchpad/nairobi.html\")"
+    ]
+  }
+}
