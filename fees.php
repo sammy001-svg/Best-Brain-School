@@ -23,7 +23,7 @@ require __DIR__ . '/includes/site-header.php';
         <div class="title-bar"></div>
         <p>Fees are payable per semester. Please contact the school's business office for the current fee schedule and available payment plans.</p>
       </div>
-      <div style="overflow-x:auto;">
+      <div class="table-responsive">
         <table class="info-table reveal">
           <thead>
             <tr>

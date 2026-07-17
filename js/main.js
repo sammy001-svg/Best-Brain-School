@@ -7,12 +7,43 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var closeBtn = document.querySelector('.nav-close');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () { nav.classList.add('open'); });
+  // Create backdrop overlay element
+  var backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  document.body.appendChild(backdrop);
+
+  function openNav() {
+    if (!nav) return;
+    nav.classList.add('open');
+    backdrop.classList.add('visible');
+    document.body.style.overflow = 'hidden'; // prevent background scroll
   }
-  if (closeBtn && nav) {
-    closeBtn.addEventListener('click', function () { nav.classList.remove('open'); });
+  function closeNav() {
+    if (!nav) return;
+    nav.classList.remove('open');
+    backdrop.classList.remove('visible');
+    document.body.style.overflow = '';
   }
+
+  if (toggle) toggle.addEventListener('click', openNav);
+  if (closeBtn) closeBtn.addEventListener('click', closeNav);
+  backdrop.addEventListener('click', closeNav);
+
+  // Close nav on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav && nav.classList.contains('open')) closeNav();
+  });
+
+  // Swipe left to close mobile nav
+  var touchStartX = 0;
+  if (nav) {
+    nav.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    nav.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx > 60) closeNav(); // swipe right-to-left to close
+    }, { passive: true });
+  }
+
   // On mobile, tapping a parent item with a dropdown expands it instead of navigating
   document.querySelectorAll('.main-nav > ul > li').forEach(function (li) {
     var link = li.querySelector(':scope > a');
@@ -21,6 +52,10 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function (e) {
         if (window.innerWidth <= 920) {
           e.preventDefault();
+          // Close other open sub-menus first
+          document.querySelectorAll('.main-nav > ul > li.open-sub').forEach(function (other) {
+            if (other !== li) other.classList.remove('open-sub');
+          });
           li.classList.toggle('open-sub');
         }
       });
