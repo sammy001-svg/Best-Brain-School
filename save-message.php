@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/db.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    header('Location: contact.html');
+    header('Location: contact.php');
     exit;
 }
 
@@ -12,7 +12,7 @@ $subject = trim($_POST['subject'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header('Location: contact.html?error=1');
+    header('Location: contact.php?error=1');
     exit;
 }
 
@@ -26,5 +26,5 @@ $stmt->execute([
     mb_substr($message, 0, 5000),
 ]);
 
-header('Location: thanks.html');
+header('Location: thanks.php');
 exit;

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/db.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-    header('Location: admissions.html');
+    header('Location: admissions.php');
     exit;
 }
 
@@ -13,7 +13,7 @@ $grade   = trim($_POST['grade'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
 if ($parent === '' || $child === '' || $phone === '' || $grade === '') {
-    header('Location: admissions.html?error=1');
+    header('Location: admissions.php?error=1');
     exit;
 }
 
@@ -28,5 +28,5 @@ $stmt->execute([
     mb_substr($message, 0, 5000),
 ]);
 
-header('Location: thanks.html');
+header('Location: thanks.php');
 exit;

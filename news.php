@@ -15,7 +15,7 @@ $posts = db()->query(
   <section class="page-hero" style="background-image:linear-gradient(rgba(2,29,58,.82),rgba(7,41,77,.82)),url('assets/img/img-06.jpeg')">
     <div class="container">
       <h1>News &amp; Events</h1>
-      <p class="crumbs"><a href="index.html">Home</a> / News &amp; Events</p>
+      <p class="crumbs"><a href="index.php">Home</a> / News &amp; Events</p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ $posts = db()->query(
     <div class="container">
       <h2>Be Part of Our Next Story</h2>
       <p>Follow us on social media and visit this page for the latest news, notices and upcoming events.</p>
-      <a href="contact.html" class="btn btn-gold">Get In Touch</a>
+      <a href="contact.php" class="btn btn-gold">Get In Touch</a>
     </div>
   </section>
 

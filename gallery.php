@@ -12,7 +12,7 @@ $photos = db()->query(
   <section class="page-hero" style="background-image:linear-gradient(rgba(2,29,58,.82),rgba(7,41,77,.82)),url('assets/img/img-02.jpeg')">
     <div class="container">
       <h1>Our Gallery</h1>
-      <p class="crumbs"><a href="index.html">Home</a> / Gallery</p>
+      <p class="crumbs"><a href="index.php">Home</a> / Gallery</p>
     </div>
   </section>
 
@@ -48,7 +48,7 @@ $photos = db()->query(
     <div class="container">
       <h2>Your Child Belongs in These Pictures</h2>
       <p>Join the Best Brains Academy family and be part of our story.</p>
-      <a href="admissions.html" class="btn btn-gold">Apply for Admission</a>
+      <a href="admissions.php" class="btn btn-gold">Apply for Admission</a>
     </div>
   </section>
 

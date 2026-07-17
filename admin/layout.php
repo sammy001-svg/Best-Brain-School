@@ -9,6 +9,7 @@ function admin_header(string $title, string $active = ''): void
         'gallery'   => ['gallery.php',   'fa-images',          'Gallery'],
         'messages'  => ['messages.php',  'fa-envelope',        'Messages'],
         'enquiries' => ['enquiries.php', 'fa-user-graduate',   'Admission Enquiries'],
+        'settings'  => ['settings.php',  'fa-sliders',         'Site Settings'],
         'password'  => ['password.php',  'fa-key',             'Change Password'],
     ];
     ?>
@@ -40,7 +41,7 @@ function admin_header(string $title, string $active = ''): void
 <?php endforeach; ?>
     </nav>
     <div class="foot">
-      <a href="../index.html" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> View Website</a><br>
+      <a href="../index.php" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> View Website</a><br>
       <a href="logout.php"><i class="fas fa-right-from-bracket"></i> Log Out</a>
     </div>
   </aside>

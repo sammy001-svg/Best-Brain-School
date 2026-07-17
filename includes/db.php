@@ -45,3 +45,14 @@ function format_date(string $date): string
 {
     return date('F j, Y', strtotime($date));
 }
+
+/** Site-wide setting from the settings table (cached per request). */
+function setting(string $name, string $default = ''): string
+{
+    static $all = null;
+    if ($all === null) {
+        $all = db()->query('SELECT name, value FROM settings')
+                   ->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+    return $all[$name] ?? $default;
+}
