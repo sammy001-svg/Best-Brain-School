@@ -7,22 +7,37 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var closeBtn = document.querySelector('.nav-close');
 
-  // Create backdrop overlay element
+  // Create backdrop overlay — insert BEFORE the nav so nav always renders on top
   var backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
-  document.body.appendChild(backdrop);
+  // Apply styles inline to avoid CSS stacking context / backdrop-filter bugs on mobile
+  backdrop.style.cssText = [
+    'position:fixed', 'inset:0', 'z-index:190',
+    'background:rgba(2,29,58,0.55)',
+    'opacity:0', 'pointer-events:none',
+    'transition:opacity .36s ease', 'display:none'
+  ].join(';');
+  if (nav && nav.parentNode) {
+    nav.parentNode.insertBefore(backdrop, nav); // insert before nav, not after
+  } else {
+    document.body.appendChild(backdrop);
+  }
 
   function openNav() {
     if (!nav) return;
+    backdrop.style.display = 'block';
+    requestAnimationFrame(function () { backdrop.style.opacity = '1'; backdrop.style.pointerEvents = 'all'; });
     nav.classList.add('open');
-    backdrop.classList.add('visible');
-    document.body.style.overflow = 'hidden'; // prevent background scroll
+    document.body.style.overflow = 'hidden';
   }
   function closeNav() {
     if (!nav) return;
+    backdrop.style.opacity = '0';
+    backdrop.style.pointerEvents = 'none';
     nav.classList.remove('open');
-    backdrop.classList.remove('visible');
     document.body.style.overflow = '';
+    // hide backdrop after transition ends
+    setTimeout(function () { backdrop.style.display = 'none'; }, 370);
   }
 
   if (toggle) toggle.addEventListener('click', openNav);
