@@ -1,6 +1,7 @@
 <?php
 $PAGE_TITLE = 'Best Brains Academy — Educating the Nation\'s Best Brains';
 $PAGE_DESC  = 'Best Brains Academy is a Biblical-oriented Kindergarten to High School institution in Liberia, providing quality education for the transformation of self, community and nation.';
+$PAGE_IMAGE = 'assets/img/img-15.jpeg'; // Social share preview image
 $ACTIVE     = 'home';
 require __DIR__ . '/includes/site-header.php';
 ?>
