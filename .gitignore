@@ -1,3 +1,12 @@
 Images/
 Thumbs.db
 desktop.ini
+
+# Environment-specific database credentials — never commit real ones.
+# See includes/db-config.sample.php for the template to copy on deployment.
+includes/db-config.php
+
+# User-uploaded content (news/gallery images added via the admin portal)
+assets/img/uploads/*
+!assets/img/uploads/.gitkeep
+!assets/img/uploads/.htaccess

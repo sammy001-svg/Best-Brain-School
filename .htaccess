@@ -1,0 +1,35 @@
+# Best Brains Academy — root .htaccess (cPanel / Apache)
+
+# ---- Never serve dotfiles, git internals, or our deployment docs ----
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md|log|ini|sample\.php)$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# ---- Disable directory listing ----
+Options -Indexes
+
+# ---- Force HTTPS once your cPanel SSL certificate is active ----
+# Uncomment the three lines below after confirming https://yourdomain works:
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ---- Friendly default document ----
+DirectoryIndex index.php
+
+# ---- Basic security headers ----
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- Reasonable upload size for the admin portal's image uploads ----
+<IfModule mod_php.c>
+    php_value upload_max_filesize 8M
+    php_value post_max_size 10M
+</IfModule>

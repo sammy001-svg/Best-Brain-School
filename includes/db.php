@@ -1,27 +1,52 @@
 <?php
 /**
  * Best Brains Academy — database connection & shared helpers.
- * XAMPP defaults: change DB_USER / DB_PASS when deploying to a live server.
+ *
+ * Credentials live in includes/db-config.php (gitignored, environment-specific).
+ * See includes/db-config.sample.php for the cPanel template.
  */
 
-const DB_HOST = '127.0.0.1';
-const DB_NAME = 'bba_school';
-const DB_USER = 'root';
-const DB_PASS = '';
+if (!file_exists(__DIR__ . '/db-config.php')) {
+    http_response_code(500);
+    exit(
+        'Site configuration missing: includes/db-config.php was not found. ' .
+        'Copy includes/db-config.sample.php to includes/db-config.php and fill in your database details.'
+    );
+}
+require_once __DIR__ . '/db-config.php';
+
+// Production servers should never display raw errors to visitors.
+// Set APP_ENV=development in your local environment (or here) to see them.
+if (!defined('APP_ENV')) {
+    define('APP_ENV', 'production');
+}
+if (APP_ENV === 'production') {
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+} else {
+    ini_set('display_errors', '1');
+    error_reporting(E_ALL);
+}
 
 function db(): PDO
 {
     static $pdo = null;
     if ($pdo === null) {
-        $pdo = new PDO(
-            'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
-            DB_USER,
-            DB_PASS,
-            [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            ]
-        );
+        try {
+            $pdo = new PDO(
+                'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+                DB_USER,
+                DB_PASS,
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                ]
+            );
+        } catch (PDOException $ex) {
+            error_log('BBA DB connection failed: ' . $ex->getMessage());
+            http_response_code(500);
+            exit('Sorry, the site is temporarily unavailable. Please try again shortly.');
+        }
     }
     return $pdo;
 }
