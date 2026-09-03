@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var note = form.querySelector('.form-note');
       if (note) {
         note.textContent = 'Thank you! Your message has been received. We will get back to you shortly.';
-        note.style.color = '#1a7f37';
+        note.style.color = '#4A2E60';
       }
       form.reset();
     });

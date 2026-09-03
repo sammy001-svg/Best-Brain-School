@@ -12,7 +12,7 @@ $act = fn(string $key): string => $ACTIVE === $key ? ' class="active"' : '';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($PAGE_TITLE) ?></title>
   <meta name="description" content="<?= e($PAGE_DESC) ?>">
-  <meta name="theme-color" content="#07294d">
+  <meta name="theme-color" content="#4A2E60">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Best Brains Academy">
   <meta property="og:title" content="<?= e($PAGE_TITLE) ?>">

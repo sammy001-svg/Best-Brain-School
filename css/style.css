@@ -1,29 +1,48 @@
 /* ============================================================
    Best Brains Academy — Main Stylesheet
-   Theme replicated from nairobischool.ac.ke
-   Primary: #07294d (deep navy) | Accent: #ffc600 (gold)
+   Palette taken from the school uniform: gray vest/trousers
+   + lilac purple shirt. No hues outside gray & purple.
+   Purple: #C9A9DA (shirt) | Gray: #57585C (vest)
    Fonts: Montserrat (headings) / Roboto (body)
    ============================================================ */
 
 :root {
-  --site-primary: #07294d;
-  --site-primary-dark: #021d3a;
-  --site-primary-soft: #0b3768;
-  --site-accent: #ffc600;
-  --site-accent-soft: #f5c542;
-  --site-accent-deep: #c88b00;
+  /* --- Purple family (uniform shirt) --- */
+  --uni-purple-tint: #F0E9F4;
+  --uni-purple-soft: #DCC7E6;
+  --uni-purple: #C9A9DA;
+  --uni-purple-mid: #9B72B5;
+  --uni-purple-deep: #63407F;
+  --uni-purple-dark: #4A2E60;
+  --uni-purple-darkest: #33203F;
+
+  /* --- Gray family (uniform vest & trousers) --- */
+  --uni-gray-tint: #F3F2F5;
+  --uni-gray-light: #D5D3DA;
+  --uni-gray-mid: #8A8B90;
+  --uni-gray: #57585C;
+  --uni-gray-dark: #2E2F33;
+
+  /* --- Semantic tokens --- */
+  --site-primary: var(--uni-purple-dark);
+  --site-primary-dark: var(--uni-purple-darkest);
+  --site-primary-soft: var(--uni-purple-deep);
+  --site-accent: var(--uni-purple);
+  --site-accent-soft: var(--uni-purple-soft);
+  --site-accent-deep: var(--uni-purple-mid);
   --site-surface: #ffffff;
-  --site-surface-soft: #f6f8fc;
-  --site-surface-tint: #eef4fb;
-  --site-border: #d9e1ec;
-  --site-text: #2d3748;
-  --site-text-muted: #5d6f84;
-  --site-gray: #8a8a8a;
-  --site-shadow: 0 18px 45px rgba(7, 41, 77, 0.12);
-  --ns-shadow-soft: 0 14px 34px rgba(7, 41, 77, 0.08);
-  --ns-shadow-card: 0 24px 52px rgba(7, 41, 77, 0.10);
-  --ns-shadow-hover: 0 30px 64px rgba(7, 41, 77, 0.14);
+  --site-surface-soft: var(--uni-gray-tint);
+  --site-surface-tint: var(--uni-purple-tint);
+  --site-border: var(--uni-gray-light);
+  --site-text: var(--uni-gray-dark);
+  --site-text-muted: var(--uni-gray);
+  --site-gray: var(--uni-gray-mid);
+  --site-shadow: 0 18px 45px rgba(74, 46, 96, 0.14);
+  --ns-shadow-soft: 0 14px 34px rgba(74, 46, 96, 0.10);
+  --ns-shadow-card: 0 24px 52px rgba(74, 46, 96, 0.12);
+  --ns-shadow-hover: 0 30px 64px rgba(74, 46, 96, 0.16);
 }
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -77,9 +96,9 @@ section { overflow: clip; }
   color: var(--site-primary);
 }
 .btn-gold:hover {
-  background: transparent;
-  border-color: var(--site-accent);
-  color: var(--site-accent);
+  background: var(--site-accent-deep);
+  border-color: var(--site-accent-deep);
+  color: #fff;
 }
 .btn-outline-light {
   background: transparent;
@@ -129,7 +148,7 @@ section { overflow: clip; }
 /* ---------- Header / Navbar ---------- */
 .site-header {
   background: var(--site-surface);
-  box-shadow: 0 4px 18px rgba(7, 41, 77, .08);
+  box-shadow: 0 4px 18px rgba(74, 46, 96, .08);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -266,7 +285,7 @@ section { overflow: clip; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(2, 29, 58, .88) 0%, rgba(7, 41, 77, .62) 55%, rgba(7, 41, 77, .30) 100%);
+  background: linear-gradient(90deg, rgba(51, 32, 63, .88) 0%, rgba(74, 46, 96, .62) 55%, rgba(74, 46, 96, .30) 100%);
 }
 .hero-slide.active { opacity: 1; }
 .hero-content {
@@ -387,7 +406,7 @@ section { overflow: clip; }
 
 .card {
   background: var(--site-surface);
-  border: 1px solid rgba(7, 41, 77, .10);
+  border: 1px solid rgba(74, 46, 96, .10);
   border-radius: 14px;
   box-shadow: var(--ns-shadow-soft);
   transition: transform .3s ease, box-shadow .3s ease;
@@ -402,7 +421,7 @@ section { overflow: clip; }
 /* Value cards */
 .value-card {
   background: var(--site-surface);
-  border: 1px solid rgba(7, 41, 77, .10);
+  border: 1px solid rgba(74, 46, 96, .10);
   border-radius: 14px;
   padding: 30px 26px;
   box-shadow: var(--ns-shadow-soft);
@@ -466,7 +485,7 @@ section { overflow: clip; }
   background: var(--site-surface);
   border-radius: 18px;
   box-shadow: var(--ns-shadow-card);
-  border: 1px solid rgba(7, 41, 77, .08);
+  border: 1px solid rgba(74, 46, 96, .08);
   display: grid;
   grid-template-columns: 340px 1fr;
   overflow: hidden;
@@ -508,7 +527,7 @@ section { overflow: clip; }
 .gallery-item .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(7, 41, 77, .85), transparent 60%);
+  background: linear-gradient(to top, rgba(74, 46, 96, .85), transparent 60%);
   display: flex;
   align-items: flex-end;
   padding: 18px;
@@ -525,7 +544,7 @@ section { overflow: clip; }
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(2, 29, 58, .92);
+  background: rgba(51, 32, 63, .92);
   display: none;
   align-items: center;
   justify-content: center;
@@ -600,7 +619,7 @@ section { overflow: clip; }
 /* ---------- CTA banner ---------- */
 .cta-banner {
   background:
-    linear-gradient(rgba(2, 29, 58, .88), rgba(7, 41, 77, .88)),
+    linear-gradient(rgba(51, 32, 63, .88), rgba(74, 46, 96, .88)),
     url('../assets/img/img-15.jpeg') center/cover no-repeat;
   padding: 100px 0;
   text-align: center;
@@ -612,7 +631,7 @@ section { overflow: clip; }
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
   background:
-    linear-gradient(rgba(2, 29, 58, .82), rgba(7, 41, 77, .82)),
+    linear-gradient(rgba(51, 32, 63, .82), rgba(74, 46, 96, .82)),
     url('../assets/img/img-15.jpeg') center/cover no-repeat;
   color: #fff;
   padding: 110px 0 90px;
@@ -669,7 +688,7 @@ section { overflow: clip; }
 .form-control:focus {
   outline: none;
   border-color: var(--site-accent);
-  box-shadow: 0 0 0 4px rgba(255, 198, 0, .18);
+  box-shadow: 0 0 0 4px rgba(201, 169, 218, .18);
 }
 textarea.form-control { min-height: 150px; resize: vertical; }
 label.form-label {
@@ -684,7 +703,7 @@ label.form-label {
 .contact-info-card {
   background: var(--site-surface);
   border-radius: 14px;
-  border: 1px solid rgba(7, 41, 77, .1);
+  border: 1px solid rgba(74, 46, 96, .1);
   box-shadow: var(--ns-shadow-soft);
   padding: 28px;
   display: flex;
