@@ -7,12 +7,58 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var closeBtn = document.querySelector('.nav-close');
 
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () { nav.classList.add('open'); });
+  // Create backdrop overlay — insert BEFORE the nav so nav always renders on top
+  var backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  // Apply styles inline to avoid CSS stacking context / backdrop-filter bugs on mobile
+  backdrop.style.cssText = [
+    'position:fixed', 'inset:0', 'z-index:190',
+    'background:rgba(51,32,63,0.55)',
+    'opacity:0', 'pointer-events:none',
+    'transition:opacity .36s ease', 'display:none'
+  ].join(';');
+  if (nav && nav.parentNode) {
+    nav.parentNode.insertBefore(backdrop, nav); // insert before nav, not after
+  } else {
+    document.body.appendChild(backdrop);
   }
-  if (closeBtn && nav) {
-    closeBtn.addEventListener('click', function () { nav.classList.remove('open'); });
+
+  function openNav() {
+    if (!nav) return;
+    backdrop.style.display = 'block';
+    requestAnimationFrame(function () { backdrop.style.opacity = '1'; backdrop.style.pointerEvents = 'all'; });
+    nav.classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
+  function closeNav() {
+    if (!nav) return;
+    backdrop.style.opacity = '0';
+    backdrop.style.pointerEvents = 'none';
+    nav.classList.remove('open');
+    document.body.style.overflow = '';
+    // hide backdrop after transition ends
+    setTimeout(function () { backdrop.style.display = 'none'; }, 370);
+  }
+
+  if (toggle) toggle.addEventListener('click', openNav);
+  if (closeBtn) closeBtn.addEventListener('click', closeNav);
+  backdrop.addEventListener('click', closeNav);
+
+  // Close nav on Escape key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav && nav.classList.contains('open')) closeNav();
+  });
+
+  // Swipe left to close mobile nav
+  var touchStartX = 0;
+  if (nav) {
+    nav.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+    nav.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx > 60) closeNav(); // swipe right-to-left to close
+    }, { passive: true });
+  }
+
   // On mobile, tapping a parent item with a dropdown expands it instead of navigating
   document.querySelectorAll('.main-nav > ul > li').forEach(function (li) {
     var link = li.querySelector(':scope > a');
@@ -21,6 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function (e) {
         if (window.innerWidth <= 920) {
           e.preventDefault();
+          // Close other open sub-menus first
+          document.querySelectorAll('.main-nav > ul > li.open-sub').forEach(function (other) {
+            if (other !== li) other.classList.remove('open-sub');
+          });
           li.classList.toggle('open-sub');
         }
       });

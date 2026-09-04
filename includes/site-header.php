@@ -2,8 +2,16 @@
 require_once __DIR__ . '/db.php';
 $PAGE_TITLE = $PAGE_TITLE ?? 'Best Brains Academy';
 $PAGE_DESC  = $PAGE_DESC  ?? "Best Brains Academy — Educating the Nation's Best Brains.";
+$PAGE_IMAGE = $PAGE_IMAGE ?? 'assets/img/og-cover.jpeg'; // per-page override, fallback to OG cover
 $ACTIVE     = $ACTIVE     ?? '';
 $act = fn(string $key): string => $ACTIVE === $key ? ' class="active"' : '';
+
+// Build absolute site URL — works on any host automatically
+$_protocol  = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$_host      = $_SERVER['HTTP_HOST'] ?? 'bestbrainsacademy.com';
+$SITE_URL   = $_protocol . '://' . $_host;
+$CANONICAL  = $SITE_URL . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+$OG_IMAGE   = $SITE_URL . '/' . ltrim($PAGE_IMAGE, '/');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,12 +21,25 @@ $act = fn(string $key): string => $ACTIVE === $key ? ' class="active"' : '';
   <title><?= e($PAGE_TITLE) ?></title>
   <meta name="description" content="<?= e($PAGE_DESC) ?>">
   <meta name="theme-color" content="#4A2E60">
+  <link rel="canonical" href="<?= e($CANONICAL) ?>">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Best Brains Academy">
+  <meta property="og:url" content="<?= e($CANONICAL) ?>">
   <meta property="og:title" content="<?= e($PAGE_TITLE) ?>">
   <meta property="og:description" content="<?= e($PAGE_DESC) ?>">
-  <meta property="og:image" content="assets/img/logo.jpeg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="<?= e($OG_IMAGE) ?>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<?= e($PAGE_TITLE) ?>">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($PAGE_TITLE) ?>">
+  <meta name="twitter:description" content="<?= e($PAGE_DESC) ?>">
+  <meta name="twitter:image" content="<?= e($OG_IMAGE) ?>">
+
   <link rel="icon" type="image/jpeg" href="assets/img/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

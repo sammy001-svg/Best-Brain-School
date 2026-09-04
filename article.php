@@ -17,7 +17,7 @@ $ACTIVE     = 'news';
 require __DIR__ . '/includes/site-header.php';
 ?>
   <!-- ======= Page Hero ======= -->
-  <section class="page-hero" style="background-image:linear-gradient(rgba(2,29,58,.82),rgba(7,41,77,.82)),url('<?= e($post['image'] ?: 'assets/img/img-06.jpeg') ?>')">
+  <section class="page-hero" style="background-image:linear-gradient(rgba(51,32,63,.82),rgba(74,46,96,.82)),url('<?= e($post['image'] ?: 'assets/img/img-06.jpeg') ?>')">
     <div class="container">
       <h1><?= e($post['title']) ?></h1>
       <p class="crumbs"><a href="index.php">Home</a> / <a href="news.php">News</a> / Article</p>
