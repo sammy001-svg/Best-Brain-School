@@ -80,7 +80,7 @@ INSERT IGNORE INTO settings (name, value) VALUES
 ('email',     'info@bestbrainsacademy.org'),
 ('address',   'Monrovia, Republic of Liberia'),
 ('hours',     'Mon – Fri: 7:30 AM – 3:30 PM'),
-('facebook',  'https://www.facebook.com/share/1CZeX32LFM/'),
+('facebook',  'https://www.facebook.com/BestBrainsAcademy'),
 ('twitter',   '#'),
 ('instagram', '#'),
 ('youtube',   '#');

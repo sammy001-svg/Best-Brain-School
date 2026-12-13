@@ -138,8 +138,14 @@ section { overflow: clip; }
 .top-bar-contact span i { color: var(--site-accent); margin-right: 6px; }
 .top-bar-links { display: flex; align-items: center; gap: 16px; }
 .top-bar-links a:hover { color: var(--site-accent); }
-.top-bar-social { display: flex; gap: 12px; }
+.top-bar-social { display: flex; align-items: center; gap: 8px; }
 .top-bar-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   color: rgba(255, 255, 255, .85);
   font-size: 13px;
 }
