@@ -103,7 +103,9 @@ function render_social_links(): string
                 $url = strpos($url, ':') === false ? 'https://' . ltrim($url, '/') : '#';
             }
             $href  = $url;
-            $attrs = $href !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '';
+            $attrs = $href !== '#'
+                ? ' title="' . e($label) . '" target="_blank" rel="noopener noreferrer"'
+                : '';
         }
         $html[] = '<a href="' . e($href) . '" aria-label="' . e($label) . '"' . $attrs . '><i class="' . $icon . '"></i></a>';
     }
