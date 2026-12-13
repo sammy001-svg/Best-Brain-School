@@ -1,10 +1,20 @@
--- Best Brains Academy — cPanel / phpMyAdmin import file
+-- Best Brains Academy — cPanel / phpMyAdmin full starter import
 --
--- Use this file (NOT schema.sql) when importing on cPanel. It intentionally
--- has no CREATE DATABASE or USE statement: create the database and user
--- first through cPanel's "MySQL Databases" tool (see DEPLOY.md step 3),
--- then open phpMyAdmin, select that database from the left sidebar, and
--- import this file into it.
+-- Includes the schema, default admin login, site settings, and starter news
+-- articles & gallery photos (use sql/schema.sql if you only want the tables,
+-- admin login and settings without starter news/gallery rows).
+--
+-- STEPS:
+--   1. In cPanel, open "MySQL Databases" and create the database and a user,
+--      then add that user to the database with ALL PRIVILEGES. cPanel prefixes
+--      both names, e.g. cpaneluser_bba_school / cpaneluser_bba.
+--   2. Put those values in includes/db-config.php on the server.
+--   3. Open phpMyAdmin, click the new database in the left sidebar FIRST, then
+--      use the Import tab to load this file into it.
+--
+-- Already imported once and only need to change the phone numbers?
+-- Run sql/update-phones.sql instead -- re-importing this file would duplicate
+-- the news and gallery rows.
 
 CREATE TABLE IF NOT EXISTS admins (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -12,7 +22,7 @@ CREATE TABLE IF NOT EXISTS admins (
   password_hash VARCHAR(255) NOT NULL,
   full_name VARCHAR(100) NOT NULL DEFAULT '',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS news (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -22,7 +32,7 @@ CREATE TABLE IF NOT EXISTS news (
   published_at DATE NOT NULL,
   is_published TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS gallery (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -30,7 +40,7 @@ CREATE TABLE IF NOT EXISTS gallery (
   caption VARCHAR(200) NOT NULL DEFAULT '',
   sort_order INT NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS messages (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -40,7 +50,7 @@ CREATE TABLE IF NOT EXISTS messages (
   message TEXT NOT NULL,
   is_read TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS enquiries (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -51,26 +61,26 @@ CREATE TABLE IF NOT EXISTS enquiries (
   message TEXT,
   is_read TINYINT(1) NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS settings (
   name VARCHAR(50) PRIMARY KEY,
   value TEXT NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Default admin login: username "admin", password "bba@2026"
 -- CHANGE THIS PASSWORD IMMEDIATELY after your first login (Admin → Change Password).
-INSERT INTO admins (username, password_hash, full_name) VALUES
+INSERT IGNORE INTO admins (username, password_hash, full_name) VALUES
 ('admin', '$2y$10$9p21NiTiWMu33GTt7WYXmOquRu5z4LrbMnn82g.INiRCJzHKrXB8C', 'Site Administrator');
 
--- Placeholder contact details — update via Admin → Site Settings after deployment.
-INSERT INTO settings (name, value) VALUES
-('phone1',    '+231 77 000 0000'),
-('phone2',    '+231 88 000 0000'),
+-- Contact details — further changes can be made via Admin → Site Settings.
+INSERT IGNORE INTO settings (name, value) VALUES
+('phone1',    '0770199708'),
+('phone2',    '0770211673'),
 ('email',     'info@bestbrainsacademy.org'),
 ('address',   'Monrovia, Republic of Liberia'),
 ('hours',     'Mon – Fri: 7:30 AM – 3:30 PM'),
-('facebook',  '#'),
+('facebook',  'https://www.facebook.com/share/1CZeX32LFM/'),
 ('twitter',   '#'),
 ('instagram', '#'),
 ('youtube',   '#');

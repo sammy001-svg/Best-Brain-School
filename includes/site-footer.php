@@ -12,10 +12,7 @@
           </a>
           <p>The educational arm of Transformation International, Inc. — providing quality education for Liberian children with the goal of transformation of self, their communities and the nation.</p>
           <div class="footer-social">
-            <a href="<?= e(setting('facebook', '#')) ?>" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="<?= e(setting('twitter', '#')) ?>" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-            <a href="<?= e(setting('instagram', '#')) ?>" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="<?= e(setting('youtube', '#')) ?>" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <?= render_social_links() ?>
           </div>
         </div>
 

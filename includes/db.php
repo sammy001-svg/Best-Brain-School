@@ -81,3 +81,31 @@ function setting(string $name, string $default = ''): string
     }
     return $all[$name] ?? $default;
 }
+
+/** Render the site's social icon links from the settings table. */
+function render_social_links(): string
+{
+    $networks = [
+        'facebook'  => ['Facebook',  'fab fa-facebook-f'],
+        'twitter'   => ['X',         'fab fa-x-twitter'],
+        'instagram' => ['Instagram', 'fab fa-instagram'],
+        'youtube'   => ['YouTube',   'fab fa-youtube'],
+    ];
+
+    $html = [];
+    foreach ($networks as $key => [$label, $icon]) {
+        $url = trim(setting($key, '#'));
+        if ($url === '' || $url[0] === '#') {
+            $href  = '#';
+            $attrs = '';
+        } else {
+            if (!preg_match('#^https?://#i', $url)) {
+                $url = strpos($url, ':') === false ? 'https://' . ltrim($url, '/') : '#';
+            }
+            $href  = $url;
+            $attrs = $href !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '';
+        }
+        $html[] = '<a href="' . e($href) . '" aria-label="' . e($label) . '"' . $attrs . '><i class="' . $icon . '"></i></a>';
+    }
+    return implode("\n", $html);
+}
